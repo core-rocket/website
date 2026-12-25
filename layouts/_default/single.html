@@ -52,6 +52,10 @@
                 <div id="post-content">
                   {{ .Content }}
                 </div>
+
+                {{ if eq .File.LogicalName "about.html" }}
+                    {{ partial "rocket-loader.html" . }}
+                {{ end }}
                 
                 <!-- /#post-content -->
                  
