@@ -1,0 +1,231 @@
+
+<!-- CORE Loading Screen -->
+
+<style>
+#rocket-loader {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+
+    background-color: #e05b5bf2;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+
+    background-size: 50px 50px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#rocket-loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Center Content */
+.rocket-loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Top Label */
+.rocket-loader-label {
+    color: rgba(255,255,255,0.8);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+
+    opacity: 0;
+    animation: loader-appear 0.8s ease 0.1s forwards;
+}
+
+/* Logo */
+.rocket-loader-logo {
+    width: 230px;
+    max-width: 65vw;
+    height: auto;
+    display: block;
+
+    opacity: 0;
+    transform: translateY(10px);
+
+    animation: logo-appear 1s ease 0.2s forwards;
+}
+
+/* Divider */
+.rocket-loader-divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(255,255,255,0.65);
+    margin-top: 35px;
+    margin-bottom: 25px;
+}
+
+/* Loading Bar */
+.rocket-loader-bar {
+    width: 180px;
+    max-width: 50vw;
+    height: 2px;
+
+    background: rgba(255,255,255,0.25);
+    overflow: hidden;
+}
+
+.rocket-loader-progress {
+    width: 35%;
+    height: 100%;
+    background: #ffffff;
+
+    animation: loading-progress 1.5s cubic-bezier(0.4,0,0.2,1) infinite;
+}
+
+@keyframes loading-progress {
+    from {
+        transform: translateX(-110%);
+    }
+    to {
+        transform: translateX(390%);
+    }
+}
+
+/* Bottom Label */
+.rocket-loader-text {
+    margin-top: 18px;
+
+    color: rgba(255,255,255,0.9);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+/* Small Footer */
+.rocket-loader-footer {
+    position: absolute;
+    bottom: 35px;
+
+    color: rgba(255,255,255,0.65);
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* Animations */
+@keyframes loader-appear {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes logo-appear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .rocket-loader-label,
+    .rocket-loader-logo,
+    .rocket-loader-progress {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+
+
+<!-- Loading Screen -->
+
+<div id="rocket-loader">
+
+    <div class="rocket-loader-content">
+
+        <div class="rocket-loader-label">
+            CORE / ROCKET ENGINEERING
+        </div>
+
+        <img
+            class="rocket-loader-logo"
+            src="/img/CORE_logo_wh.png"
+            alt="CORE"
+        >
+
+        <div class="rocket-loader-divider"></div>
+
+        <div class="rocket-loader-bar">
+            <div class="rocket-loader-progress"></div>
+        </div>
+
+        <div class="rocket-loader-text">
+            INITIALIZING
+        </div>
+
+    </div>
+
+    <div class="rocket-loader-footer">
+        CHALLENGERS OF ROCKET ENGINEERING
+    </div>
+
+</div>
+
+
+<!-- Loading Control -->
+
+<script>
+(function () {
+
+    const minimumTime = 1200;
+    const startTime = performance.now();
+    let finished = false;
+
+    function hideLoader() {
+
+        if (finished) return;
+
+        const loader = document.getElementById("rocket-loader");
+        if (!loader) return;
+
+        finished = true;
+
+        const elapsed = performance.now() - startTime;
+        const remaining = Math.max(0, minimumTime - elapsed);
+
+        setTimeout(function () {
+
+            loader.classList.add("hide");
+
+            setTimeout(function () {
+                loader.remove();
+            }, 500);
+
+        }, remaining);
+    }
+
+    if (document.readyState === "complete") {
+        hideLoader();
+    } else {
+        window.addEventListener("load", hideLoader, { once: true });
+    }
+
+    // Fallback
+    setTimeout(hideLoader, 10000);
+
+})();
+</script>

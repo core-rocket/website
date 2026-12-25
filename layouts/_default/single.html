@@ -6,7 +6,9 @@
     </head> 
     
     <body>
+      {{ partial "rocket-loader.html" . }}
       <div id="all">
+        
         {{ partial "top.html" . }}
         {{ partial "nav.html" . }}
         
@@ -51,6 +53,7 @@
                 <div id="post-content">
                   {{ .Content }}
                 </div>
+
                 
                 <!-- /#post-content -->
                  
