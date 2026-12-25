@@ -6,8 +6,15 @@
     <description>Recent content in Blogs on CORE | 学生ロケット開発団体</description>
     <generator>Hugo</generator>
     <language>ja</language>
-    <lastBuildDate>Sat, 30 May 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2026年度の活動報告part02</title>
+      <link>http://localhost:1313/blog/2026_activity_report_02/</link>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/blog/2026_activity_report_02/</guid>
+      <description>&lt;p&gt;こんにちは，今回は，能代宇宙イベントについて・イベントについて・9-12月の活動について，お伝えしていきます．&lt;/p&gt;</description>
+    </item>
     <item>
       <title>2026年度の活動報告part01</title>
       <link>http://localhost:1313/blog/2026_activity_report_01/</link>

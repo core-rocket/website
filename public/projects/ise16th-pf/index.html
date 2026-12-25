@@ -26,6 +26,11 @@
 
 
 
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/favicon.ico">
+
+
 <meta property="og:title" content="第16回伊豆大島共同打上実験 | CORE | 学生ロケット開発団体">
 <meta property="og:description" content="">
 <meta property="og:url" content="http://localhost:1313/projects/ise16th-pf/">
@@ -84,9 +89,11 @@ header{display:flex;justify-content:space-between;align-items:center}
 
 <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
-<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" media="print" onload="this.media='all'">
 
-<link rel="stylesheet" href="/css/style.red.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+
+ <link rel="stylesheet" href="/css/style.red.css">
 <style>
 
 body{overflow-x:hidden;width:100%}.navbar{position:fixed;width:100%;top:0;left:0;z-index:10000;background-color:initial;border:none;transition:all .3s ease-in-out}.navbar-brand img{height:100px;width:auto;transition:height .3s ease-in-out}.navbar.scrolled{position:fixed!important;background-color:#fff!important}.navbar.scrolled .navbar-brand img{height:50px}img{max-width:100%;height:auto;display:block;content-visibility:auto}@media(max-width:767px){html,body{overflow-x:hidden}.navbar{position:fixed;background-color:initial!important}.navbar-brand img{height:50px}.navbar-collapse{background-color:#1e1e1ed4}.navbar-collapse .navbar-nav>li>a{color:#fff!important}.container .row{margin-left:0;margin-right:0}.container{padding-left:10px!important;padding-right:10px!important;width:100%!important;margin-left:0!important;margin-right:0!important}}#footer{background-color:#1d1c3b}header,.navbar,.navbar-default,.navbar-header,.navbar-collapse{border:none!important;box-shadow:none!important;outline:none!important}:root{color-scheme:light;/}
@@ -108,7 +115,136 @@ body{overflow-x:hidden;width:100%}.navbar{position:fixed;width:100%;top:0;left:0
     </head> 
     
     <body>
+      
+
+<style>
+#rocket-loader {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#rocket-loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.rocket-loader-icon {
+    font-size: 65px;
+    line-height: 1.2;
+    animation: rocket-vibration 0.25s ease-in-out infinite alternate;
+}
+
+@keyframes rocket-vibration {
+    from {
+        transform: translateY(0) rotate(-2deg);
+    }
+    to {
+        transform: translateY(-8px) rotate(2deg);
+    }
+}
+
+.rocket-loader-bar {
+    width: 150px;
+    height: 4px;
+    background: #e5e5e5;
+    border-radius: 10px;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.rocket-loader-progress {
+    width: 40%;
+    height: 100%;
+    background: #4da4da;
+    border-radius: 10px;
+    animation: rocket-progress 1s ease-in-out infinite alternate;
+}
+
+@keyframes rocket-progress {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(375%);
+    }
+}
+
+.rocket-loader-text {
+    margin-top: 18px;
+    color: #4da4da;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rocket-loader-icon,
+    .rocket-loader-progress {
+        animation: none;
+    }
+}
+</style>
+
+
+
+
+<div id="rocket-loader">
+
+    <div class="rocket-loader-icon">🚀</div>
+
+    <div class="rocket-loader-bar">
+        <div class="rocket-loader-progress"></div>
+    </div>
+
+    <div class="rocket-loader-text">
+        LAUNCHING...
+    </div>
+
+</div>
+
+
+
+
+<script>
+(function () {
+    const minimumTime = 700;
+    const startTime = performance.now();
+
+    function hideLoader() {
+        const loader = document.getElementById("rocket-loader");
+        if (!loader) return;
+
+        const elapsed = performance.now() - startTime;
+        const remaining = Math.max(0, minimumTime - elapsed);
+
+        setTimeout(function () {
+            loader.classList.add("hide");
+
+            setTimeout(function () {
+                loader.remove();
+            }, 300);
+        }, remaining);
+    }
+
+    if (document.readyState === "complete") {
+        hideLoader();
+    } else {
+        window.addEventListener("load", hideLoader, { once: true });
+    }
+})();
+</script>
       <div id="all">
+        
         
 
         <header class="navbar-affixed-top" data-spy="affix" data-offset-top="62">

@@ -6,8 +6,15 @@
     <description>Recent content in Rocket History on CORE | 学生ロケット開発団体</description>
     <generator>Hugo</generator>
     <language>ja</language>
-    <lastBuildDate>Sun, 01 Mar 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 01 Aug 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/projects/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>第22回能代宇宙イベント</title>
+      <link>http://localhost:1313/projects/nse22nd-kohaku/</link>
+      <pubDate>Sat, 01 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/nse22nd-kohaku/</guid>
+      <description></description>
+    </item>
     <item>
       <title>第28回伊豆大島共同打上実験</title>
       <link>http://localhost:1313/projects/ise28th-harukaze/</link>
