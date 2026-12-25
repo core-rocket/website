@@ -3,6 +3,7 @@
     <head> 
       {{ partial "headers.html" . }} 
       {{ partial "custom_headers.html" . }} 
+      {{ partial "rocket-loader.html" . }}
     </head> 
     
     <body>
@@ -53,9 +54,6 @@
                   {{ .Content }}
                 </div>
 
-                {{ if eq .File.LogicalName "about.html" }}
-                    {{ partial "rocket-loader.html" . }}
-                {{ end }}
                 
                 <!-- /#post-content -->
                  
@@ -110,5 +108,3 @@
     </body>
     
     </html>
-
-    {{ partial "rocket-loader.html" . }}
